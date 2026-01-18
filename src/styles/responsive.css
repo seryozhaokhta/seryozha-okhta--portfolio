@@ -1,0 +1,59 @@
+@media (max-width: 1024px) {
+  .controls {
+    top: var(--space-2);
+    left: var(--space-2);
+    padding: var(--space-2);
+  }
+}
+
+@media (max-width: 768px) {
+  .controls {
+    left: 50%;
+    transform: translateX(-50%);
+    right: auto;
+    top: auto;
+    bottom: var(--space-2);
+    width: min(92vw, 420px);
+  }
+
+  .controls__group {
+    justify-content: center;
+  }
+
+  .controls__button {
+    font-size: 13px;
+    padding: 8px 12px;
+  }
+
+  .scene__tooltip {
+    max-width: 240px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .controls {
+    bottom: var(--space-1);
+    width: 94vw;
+    padding: var(--space-1);
+  }
+
+  .controls__button {
+    padding: 7px 10px;
+  }
+
+  .preloader__canvas {
+    width: 120px;
+    height: 120px;
+  }
+
+  .preloader__text {
+    font-size: 12px;
+  }
+}
+
+@media (pointer: coarse) {
+  .controls__button {
+    padding: 10px 14px;
+  }
+}

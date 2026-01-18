@@ -1,0 +1,252 @@
+{
+  "portfolio": {
+    "author": "Sergey",
+    "description": "3D Designer & Artist Portfolio",
+    "projects": [
+      {
+        "id": "project-1",
+        "title": "Character Design",
+        "category": "3D-Models",
+        "type": "Character",
+        "year": 2024,
+        "description": "3D character models and designs",
+        "works": [
+          {
+            "id": "work-1-1",
+            "title": "Character Model 1",
+            "year": 2024,
+            "type": "3D Model",
+            "url": "",
+            "colors": {
+              "dominant": "#2a3f5f",
+              "palette": ["#2a3f5f", "#6a9fb5", "#d7b496", "#ffffff"]
+            }
+          }
+        ]
+      },
+      {
+        "id": "project-2",
+        "title": "Environment Design",
+        "category": "3D-Models",
+        "type": "Environment",
+        "year": 2024,
+        "description": "3D environments and worlds",
+        "works": [
+          {
+            "id": "work-2-1",
+            "title": "Environment 1",
+            "year": 2024,
+            "type": "3D Model",
+            "url": "",
+            "colors": {
+              "dominant": "#4a5f7f",
+              "palette": ["#4a5f7f", "#8a9fb5", "#a7b496", "#f0f0f0"]
+            }
+          }
+        ]
+      },
+      {
+        "id": "project-3",
+        "title": "Design Posters",
+        "category": "Posters",
+        "type": "Design",
+        "year": 2024,
+        "description": "Creative poster designs",
+        "works": [
+          {
+            "id": "work-3-1",
+            "title": "Poster 1",
+            "year": 2024,
+            "type": "Poster",
+            "variants": [
+              {
+                "url": "https://res.cloudinary.com/dfy309efo/image/upload/v1768243359/235524295_852279335492308_2055988769744861654_n_qhbtex.jpg",
+                "colors": {
+                  "dominant": "#000000",
+                  "palette": ["#000000", "#ffffff", "#ff6b6b", "#4ecdc4"]
+                }
+              }
+            ]
+          },
+          {
+            "id": "work-3-2",
+            "title": "Poster 2",
+            "year": 2024,
+            "type": "Poster",
+            "variants": [
+              {
+                "url": "https://res.cloudinary.com/dfy309efo/image/upload/v1768243358/159091777_186198239685943_6801177437110341699_n_bu9x1d.jpg",
+                "colors": {
+                  "dominant": "#1a1a1a",
+                  "palette": ["#1a1a1a", "#f0f0f0", "#ff6b6b", "#4ecdc4"]
+                }
+              }
+            ]
+          },
+          {
+            "id": "work-3-3",
+            "title": "Poster 3",
+            "year": 2024,
+            "type": "Poster",
+            "variants": [
+              {
+                "url": "https://res.cloudinary.com/dfy309efo/image/upload/v1768243359/272084944_1358094451271461_6914720123537262732_n_xqler9.jpg",
+                "colors": {
+                  "dominant": "#2c3e50",
+                  "palette": ["#2c3e50", "#ecf0f1", "#e74c3c", "#3498db"]
+                }
+              }
+            ]
+          },
+          {
+            "id": "work-3-4",
+            "title": "Poster 4",
+            "year": 2024,
+            "type": "Poster",
+            "variants": [
+              {
+                "url": "https://res.cloudinary.com/dfy309efo/image/upload/v1768243357/271802249_2880071648957616_2696467534596983550_n_viocfo.jpg",
+                "colors": {
+                  "dominant": "#34495e",
+                  "palette": ["#34495e", "#bdc3c7", "#e67e22", "#2ecc71"]
+                }
+              }
+            ]
+          },
+          {
+            "id": "work-3-5",
+            "title": "Poster 5",
+            "year": 2024,
+            "type": "Poster",
+            "variants": [
+              {
+                "url": "https://res.cloudinary.com/dfy309efo/image/upload/v1768243358/124992016_803570853820863_7037605169767331452_n_fgdd2j.jpg",
+                "colors": {
+                  "dominant": "#16a085",
+                  "palette": ["#16a085", "#ecf0f1", "#c0392b", "#8e44ad"]
+                }
+              }
+            ]
+          },
+          {
+            "id": "work-3-6",
+            "title": "Poster 6",
+            "year": 2024,
+            "type": "Poster",
+            "variants": [
+              {
+                "url": "https://res.cloudinary.com/dfy309efo/image/upload/v1768243358/256374317_620590175653101_2341516065820416453_n_jqczya.jpg",
+                "colors": {
+                  "dominant": "#27ae60",
+                  "palette": ["#27ae60", "#f1c40f", "#e74c3c", "#2980b9"]
+                }
+              }
+            ]
+          },
+          {
+            "id": "work-3-7",
+            "title": "Poster 7",
+            "year": 2024,
+            "type": "Poster",
+            "variants": [
+              {
+                "url": "https://res.cloudinary.com/dfy309efo/image/upload/v1768243357/96585366_917866258664297_5600284695044291957_n_vn1nvo.jpg",
+                "colors": {
+                  "dominant": "#2980b9",
+                  "palette": ["#2980b9", "#ecf0f1", "#f39c12", "#c0392b"]
+                }
+              }
+            ]
+          },
+          {
+            "id": "work-3-8",
+            "title": "Poster 8",
+            "year": 2024,
+            "type": "Poster",
+            "variants": [
+              {
+                "url": "https://res.cloudinary.com/dfy309efo/image/upload/v1768243356/603768871_18083686070108467_1409331270770578218_n_lnahk4.jpg",
+                "colors": {
+                  "dominant": "#8e44ad",
+                  "palette": ["#8e44ad", "#ecf0f1", "#f39c12", "#1abc9c"]
+                }
+              }
+            ]
+          },
+          {
+            "id": "work-3-9",
+            "title": "Poster 9",
+            "year": 2024,
+            "type": "Poster",
+            "variants": [
+              {
+                "url": "https://res.cloudinary.com/dfy309efo/image/upload/v1768243356/272714854_658688655576930_7259402814494847127_n_nfji60.jpg",
+                "colors": {
+                  "dominant": "#c0392b",
+                  "palette": ["#c0392b", "#ecf0f1", "#2ecc71", "#3498db"]
+                }
+              }
+            ]
+          },
+          {
+            "id": "work-3-10",
+            "title": "Poster 10",
+            "year": 2024,
+            "type": "Poster",
+            "variants": [
+              {
+                "url": "https://res.cloudinary.com/dfy309efo/image/upload/v1768243356/238381067_603287780656828_4324317589889312390_n_mqelgp.jpg",
+                "colors": {
+                  "dominant": "#f39c12",
+                  "palette": ["#f39c12", "#ecf0f1", "#e74c3c", "#9b59b6"]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "project-4",
+        "title": "Educational Content",
+        "category": "Educational",
+        "type": "Video",
+        "year": 2024,
+        "description": "Educational videos and tutorials",
+        "works": [
+          {
+            "id": "work-4-1",
+            "title": "Tutorial 1",
+            "year": 2024,
+            "type": "Video",
+            "url": "",
+            "colors": {
+              "dominant": "#2c3e50",
+              "palette": ["#2c3e50", "#34495e", "#ecf0f1", "#e74c3c"]
+            }
+          }
+        ]
+      },
+      {
+        "id": "project-5",
+        "title": "Digital Illustrations",
+        "category": "Illustrations",
+        "type": "Art",
+        "year": 2024,
+        "description": "Digital art and illustrations",
+        "works": [
+          {
+            "id": "work-5-1",
+            "title": "Illustration 1",
+            "year": 2024,
+            "type": "Illustration",
+            "url": "",
+            "colors": {
+              "dominant": "#c67c4e",
+              "palette": ["#c67c4e", "#e8b4b8", "#97d8da", "#f5e6d3"]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

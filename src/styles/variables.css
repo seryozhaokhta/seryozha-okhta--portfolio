@@ -1,0 +1,26 @@
+:root {
+  --color-bg: #0b0b0b;
+  --color-text: #f5f5f5;
+  --color-surface: rgba(20, 20, 20, 0.75);
+  --color-border: rgba(255, 255, 255, 0.12);
+  --color-primary: #2d7cff;
+  --color-primary-hover: #1e61d1;
+
+  --font-family-base: "Helvetica", "Arial", sans-serif;
+  --font-family-mono: "SFMono-Regular", "Consolas", "Liberation Mono", monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  --space-1: 6px;
+  --space-2: 10px;
+  --space-3: 14px;
+  --space-4: 18px;
+
+  --shadow-soft: 0 8px 24px rgba(0, 0, 0, 0.25);
+
+  --z-controls: 10;
+  --z-tooltip: 100;
+  --z-preloader: 9999;
+}

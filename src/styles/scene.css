@@ -1,0 +1,28 @@
+.scene__canvas {
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+@supports (height: 100dvh) {
+  .scene__canvas {
+    height: 100dvh;
+  }
+}
+
+.scene__tooltip {
+  position: fixed;
+  background: rgba(0, 0, 0, 0.72);
+  color: var(--color-text);
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  pointer-events: none;
+  transform: translate(-50%, -100%);
+  white-space: pre-line;
+  font-size: 14px;
+  z-index: var(--z-tooltip);
+  max-width: 320px;
+  line-height: 1.4;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(6px);
+}

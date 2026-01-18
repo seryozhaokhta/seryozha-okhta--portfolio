@@ -1,0 +1,23 @@
+.preloader {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: var(--space-2);
+  z-index: var(--z-preloader);
+}
+
+.preloader__canvas {
+  width: 140px;
+  height: 140px;
+}
+
+.preloader__text {
+  color: var(--color-text);
+  font-size: 14px;
+  font-family: var(--font-family-base);
+  letter-spacing: 0.5px;
+}
