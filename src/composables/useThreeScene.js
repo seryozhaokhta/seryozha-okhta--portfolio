@@ -1,4 +1,5 @@
 import { ref, onMounted, onUnmounted, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
 import * as THREE from 'three'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls'
 import { gsap } from 'gsap'
@@ -8,17 +9,20 @@ import {
     CAMERA_SETTINGS,
     CONTROLS_SETTINGS,
     SPRITE_SETTINGS,
-    ANIMATION_SETTINGS,
-    BACKGROUND_SETTINGS
+    ANIMATION_SETTINGS
 } from '@/constants/three'
+import { createSceneBackground, updateSceneBackground } from '@/utils/sceneBackground'
+import { watchThemeChange } from '@/utils/theme'
 import { useSpriteEffects } from './useSpriteEffects'
 
 export function useThreeScene(getArtworks, getShape) {
     const sceneContainer = ref(null)
-    const tooltip = ref({ visible: false, content: '', x: 0, y: 0 })
+    const tooltip = ref({ visible: false, content: '' })
     const loadingState = ref({ isLoading: true, progress: 0 })
+    const { t } = useI18n()
 
     let scene, camera, renderer, controls, animationId
+    let stopThemeWatcher
     const sprites = []
     const targetPositions = []
 
@@ -31,7 +35,12 @@ export function useThreeScene(getArtworks, getShape) {
     const DOUBLE_CLICK_DELAY = 300 // ms
 
     const { updateTargetPositions } = useShapePositions()
-    const { applyInitialEffects, handleSpriteHover, resetAllSprites } = useSpriteEffects()
+    const {
+        applyInitialEffects,
+        handleSpriteHover,
+        resetAllSprites,
+        updateSpriteBlendMode
+    } = useSpriteEffects()
 
     // Создаем camera controls без параметров - они будут переданы позже
     const { cameraState, handleKeyDown, handleDoubleClick, setCameraControls } = useCameraControls()
@@ -55,7 +64,7 @@ export function useThreeScene(getArtworks, getShape) {
         }
     }
 
-    const updateTooltip = (intersected, clientX, clientY) => {
+    const updateTooltip = (intersected) => {
         if (!intersected) {
             tooltip.value.visible = false
             return
@@ -63,85 +72,19 @@ export function useThreeScene(getArtworks, getShape) {
 
         const data = intersected.userData
         const zoomHint = cameraState.value.isZoomed && cameraState.value.targetSpriteId === intersected.userData.id
-            ? 'ESC или двойной клик для возврата'
-            : 'Двойной клик для приближения'
+            ? t('tooltip.zoomHint.out')
+            : t('tooltip.zoomHint.in')
+
+        const details = t('tooltip.details', {
+            title: data.title,
+            year: data.year,
+            artist: data.artist,
+            period: data.period,
+        })
 
         tooltip.value = {
             visible: true,
-            content: `Название: ${data.title}, Год: ${data.year}, Автор: ${data.artist}, Период: ${data.period}\n${zoomHint}`,
-            x: clientX,
-            y: clientY,
-        }
-    }
-
-    /**
-     * Создает фон для сцены на основе настроек
-     * @param {THREE.Scene} scene - Сцена Three.js
-     */
-    const createSceneBackground = (scene) => {
-        const { TYPE, COLOR, RADIAL, LINEAR } = BACKGROUND_SETTINGS
-
-        if (TYPE === 'solid') {
-            // Сплошной цвет
-            scene.background = new THREE.Color(COLOR)
-        } else if (TYPE === 'radial') {
-            // Радиальный градиент через Canvas
-            const canvas = document.createElement('canvas')
-            canvas.width = 2048
-            canvas.height = 2048
-            const ctx = canvas.getContext('2d')
-
-            const centerX = RADIAL.CENTER_X * canvas.width
-            const centerY = RADIAL.CENTER_Y * canvas.height
-            const radius = RADIAL.RADIUS * Math.max(canvas.width, canvas.height)
-
-            const gradient = ctx.createRadialGradient(
-                centerX, centerY, 0,
-                centerX, centerY, radius
-            )
-
-            // Конвертируем hex в rgb
-            const startColor = new THREE.Color(RADIAL.COLOR_START)
-            const endColor = new THREE.Color(RADIAL.COLOR_END)
-
-            gradient.addColorStop(0, `rgb(${Math.floor(startColor.r * 255)}, ${Math.floor(startColor.g * 255)}, ${Math.floor(startColor.b * 255)})`)
-            gradient.addColorStop(1, `rgb(${Math.floor(endColor.r * 255)}, ${Math.floor(endColor.g * 255)}, ${Math.floor(endColor.b * 255)})`)
-
-            ctx.fillStyle = gradient
-            ctx.fillRect(0, 0, canvas.width, canvas.height)
-
-            const texture = new THREE.CanvasTexture(canvas)
-            scene.background = texture
-        } else if (TYPE === 'linear') {
-            // Линейный градиент через Canvas
-            const canvas = document.createElement('canvas')
-            canvas.width = 2048
-            canvas.height = 2048
-            const ctx = canvas.getContext('2d')
-
-            const angle = (LINEAR.ANGLE * Math.PI) / 180
-            const cos = Math.cos(angle)
-            const sin = Math.sin(angle)
-            const length = Math.sqrt(canvas.width * canvas.width + canvas.height * canvas.height)
-
-            const x1 = canvas.width / 2 - (cos * length) / 2
-            const y1 = canvas.height / 2 - (sin * length) / 2
-            const x2 = canvas.width / 2 + (cos * length) / 2
-            const y2 = canvas.height / 2 + (sin * length) / 2
-
-            const gradient = ctx.createLinearGradient(x1, y1, x2, y2)
-
-            const startColor = new THREE.Color(LINEAR.COLOR_START)
-            const endColor = new THREE.Color(LINEAR.COLOR_END)
-
-            gradient.addColorStop(0, `rgb(${Math.floor(startColor.r * 255)}, ${Math.floor(startColor.g * 255)}, ${Math.floor(startColor.b * 255)})`)
-            gradient.addColorStop(1, `rgb(${Math.floor(endColor.r * 255)}, ${Math.floor(endColor.g * 255)}, ${Math.floor(endColor.b * 255)})`)
-
-            ctx.fillStyle = gradient
-            ctx.fillRect(0, 0, canvas.width, canvas.height)
-
-            const texture = new THREE.CanvasTexture(canvas)
-            scene.background = texture
+            content: `${details}\n${zoomHint}`
         }
     }
 
@@ -231,7 +174,7 @@ export function useThreeScene(getArtworks, getShape) {
     const onMouseMove = (event) => {
         setPointerFromClient(event.clientX, event.clientY)
         const intersected = getIntersectedSprite()
-        updateTooltip(intersected, event.clientX, event.clientY)
+        updateTooltip(intersected)
         applyHoverEffects(intersected)
     }
 
@@ -522,10 +465,18 @@ export function useThreeScene(getArtworks, getShape) {
     onMounted(async () => {
         await initScene()
         animate()
+        stopThemeWatcher = watchThemeChange(() => {
+            updateSceneBackground(scene)
+            updateSpriteBlendMode(sprites)
+        })
     })
 
     onUnmounted(() => {
         cancelAnimationFrame(animationId)
+        if (stopThemeWatcher) {
+            stopThemeWatcher()
+            stopThemeWatcher = null
+        }
         window.removeEventListener('resize', onWindowResize)
         window.removeEventListener('mousemove', onMouseMove)
         window.removeEventListener('click', onMouseClick)

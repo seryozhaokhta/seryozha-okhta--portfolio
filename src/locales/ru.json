@@ -1,0 +1,34 @@
+{
+  "header": {
+    "title": "Портфолио Сережи",
+    "languageShort": {
+      "ru": "RU",
+      "en": "EN"
+    },
+    "themeShort": {
+      "light": "Светлая",
+      "dark": "Темная"
+    },
+    "languageLabel": "Переключить язык на {language}",
+    "themeLabel": "Переключить тему на {theme}"
+  },
+  "controls": {
+    "shapes": {
+      "sphere": "Сфера",
+      "random": "Случайно",
+      "line": "Линия",
+      "grid": "Сетка"
+    },
+    "categories": {
+      "all": "Все",
+      "posters": "Плакаты"
+    }
+  },
+  "tooltip": {
+    "details": "Название: {title}, Год: {year}, Автор: {artist}, Период: {period}",
+    "zoomHint": {
+      "in": "Двойной клик для приближения",
+      "out": "ESC или двойной клик для возврата"
+    }
+  }
+}

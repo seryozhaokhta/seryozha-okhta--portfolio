@@ -1,11 +1,4 @@
 :root {
-  --color-bg: #0b0b0b;
-  --color-text: #f5f5f5;
-  --color-surface: rgba(20, 20, 20, 0.75);
-  --color-border: rgba(255, 255, 255, 0.12);
-  --color-primary: #2d7cff;
-  --color-primary-hover: #1e61d1;
-
   --font-family-base: "Helvetica", "Arial", sans-serif;
   --font-family-mono: "SFMono-Regular", "Consolas", "Liberation Mono", monospace;
 
@@ -18,9 +11,42 @@
   --space-3: 14px;
   --space-4: 18px;
 
+  --header-height: 56px;
+
   --shadow-soft: 0 8px 24px rgba(0, 0, 0, 0.25);
 
   --z-controls: 10;
+  --z-header: 20;
   --z-tooltip: 100;
   --z-preloader: 9999;
+}
+
+:root,
+[data-theme="dark"] {
+  --color-bg: #0b0b0b;
+  --color-text: #f5f5f5;
+  --color-surface: rgba(20, 20, 20, 0.75);
+  --color-border: rgba(255, 255, 255, 0.12);
+  --color-primary: #2d7cff;
+  --color-primary-hover: #1e61d1;
+  --color-button-bg: rgba(255, 255, 255, 0.08);
+  --color-button-hover: rgba(255, 255, 255, 0.16);
+  --scene-gradient-start: #10131a;
+  --scene-gradient-end: #0b0b0b;
+  --tooltip-color: #f5f5f5;
+}
+
+[data-theme="light"] {
+  --color-bg: #e1e5ec;
+  --color-text: #1a1a1a;
+  --color-surface: rgba(255, 255, 255, 0.5);
+  --color-border: rgba(0, 0, 0, 0.07);
+  --color-primary: #2d7cff;
+  --color-primary-hover: #1e61d1;
+  --color-button-bg: rgba(0, 0, 0, 0.035);
+  --color-button-hover: rgba(0, 0, 0, 0.08);
+  --scene-gradient-start: #dfe4ec;
+  --scene-gradient-end: #bcc5d4;
+  --tooltip-color: #111827;
+  --shadow-soft: 0 8px 24px rgba(15, 23, 42, 0.12);
 }

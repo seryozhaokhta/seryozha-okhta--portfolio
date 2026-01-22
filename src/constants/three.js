@@ -42,8 +42,23 @@ export const SPRITE_SETTINGS = {
 export const SPRITE_EFFECTS = {
     DEFAULT_OPACITY: 0.3,      // Прозрачность по умолчанию (0-1)
     HOVER_OPACITY: 1.0,        // Прозрачность при наведении
-    BLEND_MODE: 'Subtractive',      // См. BLEND_MODES ниже для всех доступных режимов
+    DEFAULT_BLEND_MODE: 'Subtractive', // См. BLEND_MODES ниже для всех доступных режимов
     TRANSITION_DURATION: 0.3   // Длительность анимации прозрачности
+}
+
+// Настройки наложения спрайтов в зависимости от темы и типа фона.
+// Значения берутся как название режима (строка), если не найдено — DEFAULT_BLEND_MODE.
+export const SPRITE_BLEND_BY_THEME = {
+    light: {
+        linear: 'Subtractive',
+        radial: 'Subtractive',
+        solid: 'Multiply'
+    },
+    dark: {
+        linear: 'Additive',
+        radial: 'Additive',
+        solid: 'Normal'
+    }
 }
 
 /**
@@ -198,7 +213,10 @@ export const ANIMATION_SETTINGS = {
     CAMERA_EASE: 'none' // Линейная интерполяция для прямой линии
 }
 
-// Настройки фона сцены
+// Настройки фона сцены.
+// Основной источник цвета - CSS переменные:
+// --scene-gradient-start / --scene-gradient-end
+// Если переменные не заданы, используются значения ниже.
 export const BACKGROUND_SETTINGS = {
     TYPE: 'linear', // 'solid' | 'radial' | 'linear'
 
@@ -219,5 +237,27 @@ export const BACKGROUND_SETTINGS = {
         ANGLE: 180,          // Угол градиента в градусах
         COLOR_START: 0xf0f0f0, // Начальный цвет
         COLOR_END: 0x2e2e2e    // Конечный цвет
+    }
+}
+
+// Переопределения фона по теме.
+// Можно менять TYPE и параметры градиента для каждой темы.
+// Цвета ниже используются как fallback, если CSS переменные не заданы.
+export const BACKGROUND_THEME_OVERRIDES = {
+    light: {
+        TYPE: 'linear',
+        LINEAR: {
+            ANGLE: 180,
+            COLOR_START: 0xf6f7ff,
+            COLOR_END: 0xc9d1e8
+        }
+    },
+    dark: {
+        TYPE: 'linear',
+        LINEAR: {
+            ANGLE: 180,
+            COLOR_START: 0x10131a,
+            COLOR_END: 0x0b0b0b
+        }
     }
 }

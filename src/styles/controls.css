@@ -1,6 +1,6 @@
 .controls {
   position: fixed;
-  top: var(--space-2);
+  top: calc(var(--header-height) + var(--space-2));
   left: var(--space-2);
   z-index: var(--z-controls);
   display: flex;
@@ -16,7 +16,7 @@
 
 @supports not (backdrop-filter: blur(8px)) {
   .controls {
-    background: rgba(20, 20, 20, 0.9);
+    background: var(--color-surface);
   }
 }
 
@@ -30,7 +30,7 @@
   padding: 8px 16px;
   border-radius: var(--radius-sm);
   border: 1px solid transparent;
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--color-button-bg);
   color: var(--color-text);
   font-size: 14px;
   font-family: var(--font-family-base);
@@ -39,7 +39,7 @@
 }
 
 .controls__button:hover {
-  background: rgba(255, 255, 255, 0.16);
+  background: var(--color-button-hover);
 }
 
 .controls__button:focus-visible {

@@ -1,25 +1,14 @@
 import { gsap } from 'gsap'
 import * as THREE from 'three'
 import { SPRITE_EFFECTS, BLEND_MODES } from '@/constants/three'
+import { resolveSpriteBlendModeName } from '@/utils/spriteBlend'
 
 /**
  * Composable для управления эффектами спрайтов (прозрачность, blend-режимы)
  */
 export function useSpriteEffects() {
-    /**
-     * Применяет начальные эффекты к спрайту (прозрачность и blend-режим)
-     * @param {THREE.Sprite} sprite - Спрайт для применения эффектов
-     */
-    const applyInitialEffects = (sprite) => {
-        if (!sprite.material) return
-
-        // Устанавливаем начальную прозрачность
-        sprite.material.opacity = SPRITE_EFFECTS.DEFAULT_OPACITY
-        sprite.material.transparent = true
-
-        // Устанавливаем blend-режим и сохраняем его в userData для восстановления
-        const blendModeName = SPRITE_EFFECTS.BLEND_MODE.toUpperCase()
-        // Поддержка разных вариантов названий
+    const mapBlendMode = (blendModeName) => {
+        const name = blendModeName.toUpperCase()
         const blendModeMap = {
             'NORMAL': BLEND_MODES.NORMAL,
             'ADDITIVE': BLEND_MODES.ADDITIVE,
@@ -30,7 +19,14 @@ export function useSpriteEffects() {
             'NOBLENDING': BLEND_MODES.NO_BLENDING, // Альтернативное название
             'CUSTOM': BLEND_MODES.CUSTOM
         }
-        const blendMode = blendModeMap[blendModeName] || BLEND_MODES.ADDITIVE
+
+        return blendModeMap[name] || BLEND_MODES.ADDITIVE
+    }
+
+    const applyBlendMode = (sprite, blendModeName) => {
+        if (!sprite.material) return
+
+        const blendMode = mapBlendMode(blendModeName)
         sprite.material.blending = blendMode
 
         // Если Custom blending, настраиваем параметры
@@ -84,6 +80,21 @@ export function useSpriteEffects() {
             sprite.userData.originalBlendDst = sprite.material.blendDst
             sprite.userData.originalBlendEquation = sprite.material.blendEquation
         }
+    }
+
+    /**
+     * Применяет начальные эффекты к спрайту (прозрачность и blend-режим)
+     * @param {THREE.Sprite} sprite - Спрайт для применения эффектов
+     */
+    const applyInitialEffects = (sprite) => {
+        if (!sprite.material) return
+
+        // Устанавливаем начальную прозрачность
+        sprite.material.opacity = SPRITE_EFFECTS.DEFAULT_OPACITY
+        sprite.material.transparent = true
+
+        // Устанавливаем blend-режим и сохраняем его в userData для восстановления
+        applyBlendMode(sprite, resolveSpriteBlendModeName())
     }
 
     /**
@@ -155,11 +166,21 @@ export function useSpriteEffects() {
         })
     }
 
+    const updateSpriteBlendMode = (allSprites) => {
+        const blendModeName = resolveSpriteBlendModeName()
+        allSprites.forEach((sprite) => {
+            applyBlendMode(sprite, blendModeName)
+        })
+    }
+
     return {
         applyInitialEffects,
+        applyBlendMode,
+        mapBlendMode,
         animateToFullOpacity,
         animateToDefaultOpacity,
         handleSpriteHover,
-        resetAllSprites
+        resetAllSprites,
+        updateSpriteBlendMode
     }
 }

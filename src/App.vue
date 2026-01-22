@@ -1,5 +1,6 @@
 <template>
   <div class="app">
+    <AppHeader />
     <AppPreloader v-if="showPreloaderOnly" :progress="0.6" />
     <template v-else>
       <ControlButtons
@@ -15,6 +16,7 @@
 
 <script setup>
 import { ref, onMounted } from "vue";
+import AppHeader from "./components/AppHeader.vue";
 import ControlButtons from "./components/ControlButtons.vue";
 import ParticleScene from "./components/ParticleScene.vue";
 import AppPreloader from "./components/AppPreloader.vue";

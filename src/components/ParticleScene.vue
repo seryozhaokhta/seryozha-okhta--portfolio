@@ -11,7 +11,6 @@
   <div
     v-if="tooltip.visible"
     class="scene__tooltip"
-    :style="{ top: tooltip.y + 'px', left: tooltip.x + 'px' }"
   >
     {{ tooltip.content }}
   </div>

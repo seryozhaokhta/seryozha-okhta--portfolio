@@ -30,12 +30,8 @@
 
 <script setup>
 import { computed } from "vue";
-import {
-  SHAPES,
-  SHAPE_LABELS,
-  CATEGORIES,
-  CATEGORY_LABELS,
-} from "@/constants/shapes";
+import { useI18n } from "vue-i18n";
+import { SHAPES, CATEGORIES } from "@/constants/shapes";
 
 const props = defineProps({
   currentShape: {
@@ -49,10 +45,24 @@ const props = defineProps({
 });
 
 const emit = defineEmits(["update-shape", "update-category"]);
+const { t } = useI18n();
 
 // Вычисляемые свойства для кнопок
-const shapeButtons = computed(() => SHAPE_LABELS);
-const categoryButtons = computed(() => CATEGORY_LABELS);
+const shapeButtons = computed(() => {
+  return {
+    [SHAPES.SPHERE]: t("controls.shapes.sphere"),
+    [SHAPES.RANDOM]: t("controls.shapes.random"),
+    [SHAPES.LINE]: t("controls.shapes.line"),
+    [SHAPES.GRID]: t("controls.shapes.grid"),
+  };
+});
+
+const categoryButtons = computed(() => {
+  return {
+    [CATEGORIES.ALL]: t("controls.categories.all"),
+    [CATEGORIES.POSTERS]: t("controls.categories.posters"),
+  };
+});
 
 // Функция для смены формы
 const setShape = (shape) => {
