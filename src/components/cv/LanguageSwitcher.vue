@@ -18,7 +18,6 @@ import { useI18n } from "vue-i18n";
 
 const { locale } = useI18n();
 
-const currentLocale = computed(() => locale.value);
 const nextLocale = computed(() => (locale.value === "ru" ? "en" : "ru"));
 
 const toggleLocale = () => {

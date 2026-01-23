@@ -1,36 +1,4 @@
 {
-  "header": {
-    "languageShort": {
-      "ru": "RU",
-      "en": "EN"
-    },
-    "themeShort": {
-      "light": "Light",
-      "dark": "Dark"
-    },
-    "languageLabel": "Switch language to {language}",
-    "themeLabel": "Switch theme to {theme}",
-    "cvButton": "Resume"
-  },
-  "controls": {
-    "shapes": {
-      "sphere": "Sphere",
-      "random": "Random",
-      "line": "Line",
-      "grid": "Grid"
-    },
-    "categories": {
-      "all": "All",
-      "posters": "Posters"
-    }
-  },
-  "tooltip": {
-    "details": "Title: {title}, Year: {year}, Author: {artist}, Period: {period}",
-    "zoomHint": {
-      "in": "Double click to zoom in",
-      "out": "Press ESC or double click to return"
-    }
-  },
   "cv": {
     "designer": {
       "downloadResumeButtonTitle": "Save resume (PDF)",

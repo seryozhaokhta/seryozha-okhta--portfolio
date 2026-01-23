@@ -1,0 +1,32 @@
+{
+  "cvAssets": {
+    "profilePhoto": {
+      "url": "https://res.cloudinary.com/dfy309efo/image/upload/v1769202232/ansiktet_mitt_knk8lf.jpg"
+    },
+    "designer": {
+      "arsPoetica": {
+        "url": "https://res.cloudinary.com/dfy309efo/image/upload/v1769202243/ars-poetica_fsozje.gif",
+        "placeholder": "https://res.cloudinary.com/dfy309efo/image/upload/v1769202229/ars-poetica-placeholder_pdemyp.jpg"
+      }
+    },
+    "developer": {
+      "torUlven": {
+        "url": "https://res.cloudinary.com/dfy309efo/image/upload/v1769202230/tor_ulven__stein-og-speil_puelo0.png"
+      },
+      "smartGreenhouses": {
+        "url": "https://res.cloudinary.com/dfy309efo/image/upload/v1769202234/Smart-greenhouses_v9ywz2.gif"
+      },
+      "theKnight": {
+        "url": "https://res.cloudinary.com/dfy309efo/image/upload/v1769202229/The_Knight_eptl88.jpg"
+      },
+      "enheduanna": {
+        "url": "https://res.cloudinary.com/dfy309efo/image/upload/v1769202523/enheduanna_tja5fr.gif",
+        "placeholder": "https://res.cloudinary.com/dfy309efo/image/upload/v1769202229/enheduanna-placeholder_qi0ryp.png"
+      },
+      "flowerOfParticles": {
+        "url": "https://res.cloudinary.com/dfy309efo/image/upload/v1769202229/flower-of-particles-placeholder_xw1abi.png",
+        "placeholder": "https://res.cloudinary.com/dfy309efo/image/upload/v1769202229/flower-of-particles-placeholder_xw1abi.png"
+      }
+    }
+  }
+}

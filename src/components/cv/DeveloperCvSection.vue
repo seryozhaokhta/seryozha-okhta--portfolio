@@ -275,15 +275,17 @@ import { ref, computed } from "vue";
 import { useI18n } from "vue-i18n";
 import FullscreenOverlay from "@/components/cv/FullscreenOverlay.vue";
 import DownloadResumeButton from "@/components/cv/DownloadResumeButton.vue";
-import ru from "@/locales/ru.json";
-import en from "@/locales/en.json";
+import cvRu from "@/locales/cv.ru.json";
+import cvEn from "@/locales/cv.en.json";
+import { useCvAssets } from "@/composables/useCvAssets";
 
 // Локализация
 const { locale } = useI18n();
+const { getDeveloperAssetUrl, getDeveloperPlaceholderUrl } = useCvAssets();
 
 // Получаем данные из локалей
 const developerData = computed(() => {
-  const messages = locale.value === "en" ? en.cv.developer : ru.cv.developer;
+  const messages = locale.value === "en" ? cvEn.cv.developer : cvRu.cv.developer;
   return {
     skills: messages.skills,
     experienceTitle: messages.experienceTitle,
@@ -296,18 +298,15 @@ const developerData = computed(() => {
 const developerMedia = [
   {
     type: "image",
-    src: new URL(
-      "@/assets/cv/developer/tor_ulven__stein-og-speil.png",
-      import.meta.url
-    ),
+    src: getDeveloperAssetUrl('torUlven'),
     alt: "Tor Ulven's Stein og Speil web app screenshot",
     caption:
       "An interactive web app dedicated to Tor Ulven's book 'Stein og Speil'.",
     link: "https://tor-ulven-stein-og-speil.vercel.app/",
   },
   {
-    type: "video",
-    src: new URL("@/assets/cv/developer/Smart-greenhouses.mp4", import.meta.url),
+    type: "image",
+    src: getDeveloperAssetUrl('smartGreenhouses'),
     alt: "Video snippet of a coding session",
     caption:
       "Snippet of a coding session for a start-up project, Smart Greenhouses.",
@@ -315,7 +314,7 @@ const developerMedia = [
   },
   {
     type: "image",
-    src: new URL("@/assets/cv/developer/The Knight.jpg", import.meta.url),
+    src: getDeveloperAssetUrl('theKnight'),
     alt: "The Knight in the Panther's Skin web app screenshot",
     caption:
       "A website dedicated to the Georgian literary masterpiece 'The Knight in the Panther's Skin'.",
@@ -323,15 +322,12 @@ const developerMedia = [
   },
   {
     type: "gif",
-    src: new URL("@/assets/cv/developer/enheduanna.gif", import.meta.url),
+    src: getDeveloperAssetUrl('enheduanna'),
     alt: "3D data visualization of Enheduanna",
     caption:
       "A website dedicated to Enheduanna, the first known author in history. Includes interactive 3D visualization.",
     link: "https://enheduanna.vercel.app/",
-    placeholderSrc: new URL(
-      "@/assets/cv/developer/enheduanna-placeholder.jpg",
-      import.meta.url
-    ),
+    placeholderSrc: getDeveloperPlaceholderUrl('enheduanna'),
   },
 ];
 
@@ -339,15 +335,12 @@ const developerMedia = [
 const developerAdditionalMedia = [
   {
     type: "gif",
-    src: new URL("@/assets/cv/developer/flower of particles.gif", import.meta.url),
+    src: getDeveloperAssetUrl('flowerOfParticles'),
     alt: "Flower of Particles Project",
     caption:
       "A generative art sketch using p5.js. Experimenting with particle systems.",
     link: "https://openprocessing.org/sketch/1950042",
-    placeholderSrc: new URL(
-      "@/assets/cv/developer/flower-of-particles-placeholder.jpg",
-      import.meta.url
-    ),
+    placeholderSrc: getDeveloperPlaceholderUrl('flowerOfParticles'),
   },
 ];
 

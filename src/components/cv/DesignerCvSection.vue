@@ -312,15 +312,17 @@ import { ref, computed } from "vue";
 import { useI18n } from "vue-i18n";
 import FullscreenOverlay from "@/components/cv/FullscreenOverlay.vue";
 import DownloadResumeButton from "@/components/cv/DownloadResumeButton.vue";
-import ru from "@/locales/ru.json";
-import en from "@/locales/en.json";
+import cvRu from "@/locales/cv.ru.json";
+import cvEn from "@/locales/cv.en.json";
+import { useCvAssets } from "@/composables/useCvAssets";
 
 // Локализация
 const { locale } = useI18n();
+const { getDesignerAssetUrl, getDesignerPlaceholderUrl } = useCvAssets();
 
 // Получаем данные из локалей
 const designerData = computed(() => {
-  const messages = locale.value === "en" ? en.cv.designer : ru.cv.designer;
+  const messages = locale.value === "en" ? cvEn.cv.designer : cvRu.cv.designer;
   return {
     skills: messages.skills,
     experienceTitle: messages.experienceTitle,
@@ -348,15 +350,12 @@ const motionMedia = [
 const designerMedia = [
   {
     type: "gif",
-    src: new URL("@/assets/cv/designer/ars-poetica.gif", import.meta.url),
+    src: getDesignerAssetUrl('arsPoetica'),
     alt: "Animated wireframe",
     caption:
       "An interactive poem by Thor Ulven with visual effects and animation.",
     link: "https://ars-poetica.vercel.app/",
-    placeholderSrc: new URL(
-      "@/assets/cv/designer/ars-poetica-placeholder.jpg",
-      import.meta.url
-    ),
+    placeholderSrc: getDesignerPlaceholderUrl('arsPoetica'),
   },
 ];
 
