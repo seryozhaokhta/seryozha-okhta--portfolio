@@ -8,17 +8,12 @@
   }
 
   .controls {
-    top: calc(var(--header-height) + var(--space-2));
-    left: var(--space-2);
+    bottom: var(--space-2);
     padding: var(--space-2);
   }
 }
 
 @media (max-width: 768px) {
-  .app-header__title {
-    display: none;
-  }
-
   .app-header__logo {
     width: 24px;
     height: 24px;
@@ -30,11 +25,6 @@
   }
 
   .controls {
-    left: 50%;
-    transform: translateX(-50%);
-    right: auto;
-    top: auto;
-    bottom: var(--space-2);
     width: min(92vw, 420px);
   }
 
@@ -58,6 +48,8 @@
     bottom: var(--space-1);
     width: 94vw;
     padding: var(--space-1);
+    left: 50%;
+    transform: translateX(-50%);
   }
 
   .controls__button {

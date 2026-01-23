@@ -1,6 +1,5 @@
 {
   "header": {
-    "title": "Портфолио Сережи",
     "languageShort": {
       "ru": "RU",
       "en": "EN"
@@ -10,7 +9,8 @@
       "dark": "Темная"
     },
     "languageLabel": "Переключить язык на {language}",
-    "themeLabel": "Переключить тему на {theme}"
+    "themeLabel": "Переключить тему на {theme}",
+    "cvButton": "CV"
   },
   "controls": {
     "shapes": {
@@ -30,5 +30,134 @@
       "in": "Двойной клик для приближения",
       "out": "ESC или двойной клик для возврата"
     }
+  },
+  "cv": {
+    "designer": {
+      "downloadResumeButtonTitle": "Скачать резюме (PDF)",
+      "description": "Как дизайнер, я сосредоточен на создании интуитивных интерфейсов и увлекательного пользовательского опыта.",
+      "skills": {
+        "title": "Навыки",
+        "tools": {
+          "typography": {
+            "title": "Типографика",
+            "tools": ["Adobe Photoshop", "Adobe Illustrator", "Figma"]
+          },
+          "3D": {
+            "title": "3D",
+            "tools": [
+              "Cinema 4D (OCTANE render)",
+              "Adobe Substance Designer",
+              "Substance Painter"
+            ]
+          },
+          "animation": {
+            "title": "Анимация",
+            "tools": ["TouchDesigner", "After Effects", "Cavalry"]
+          },
+          "sound": {
+            "title": "Звук",
+            "tools": ["Ableton 12"]
+          }
+        },
+        "designPrinciples": [
+          "Пользователь-ориентированный дизайн",
+          "Адаптивный дизайн",
+          "Доступность",
+          "Теория цвета",
+          "Типографика"
+        ]
+      },
+      "experienceTitle": "Опыт работы",
+      "experience": [
+        {
+          "company": "Level One",
+          "role": "Дизайнер",
+          "years": "2017 — 2019",
+          "description": "Разрабатывал адаптивные интерфейсы для образовательной платформы, проводил пользовательские тестирования и оптимизировал дизайн для удобства студентов."
+        },
+        {
+          "company": "Синхронизация",
+          "role": "Дизайнер",
+          "years": "2019 — 2020",
+          "description": "Проектировал интерфейсы для веб-курсов, создавал интерактивные элементы и визуальные сценарии для улучшения вовлечённости пользователей."
+        },
+        {
+          "company": "Arzamas",
+          "role": "Дизайнер",
+          "years": "2020 – 2023",
+          "description": "Участвовал в разработке интерфейсов для образовательных проектов, работал над улучшением пользовательского опыта на мобильных устройствах и создавал визуальные концепты для спецпроектов."
+        },
+        {
+          "company": "Фриланс",
+          "role": "Графический Дизайнер",
+          "years": "2020-Наст. время",
+          "description": "Создавал брендированные материалы, визуальные айдентики и маркетинговые материалы для клиентов."
+        }
+      ],
+      "educationTitle": "Образование",
+      "education": [
+        {
+          "institution": "Санкт-Петербургская государственная художественно-промышленная академия имени А. Л. Штиглица",
+          "degree": "Бакалавр искусствоведения",
+          "years": "2014-2018",
+          "description": "Изучал историю искусства, теорию композиции, культуру эпох и стиль в искусстве. Углублённо исследовал искусство различных эпох и регионов, а также взаимосвязь искусства и технологий."
+        }
+      ]
+    },
+    "developer": {
+      "downloadResumeButtonTitle": "Скачать резюме разработчика",
+      "description": "Как разработчик, я специализируюсь на фронтенд-технологиях и создании интерактивных веб-приложений.",
+      "skills": {
+        "title": "Навыки",
+        "languages": ["JavaScript", "TypeScript", "HTML", "CSS"],
+        "frameworks": ["Vue.js", "Node.js", "Three.js"],
+        "other": ["REST API", "Webpack/Vite", "Git/GitHub"]
+      },
+      "experienceTitle": "Опыт работы",
+      "experience": [
+        {
+          "company": "Smart Greenhouses",
+          "role": "Фронтенд-разработчик",
+          "years": "2022 – 2024",
+          "description": "Разрабатывал сложные интерфейсы для управления умными теплицами, оптимизировал работу приложений и интегрировал RESTful API для поддержки IoT-устройств."
+        },
+        {
+          "company": "Gabriel Store",
+          "role": "Full-Stack Разработчик",
+          "years": "2020 – 2022",
+          "description": "Разрабатывал и поддерживал полный стек для женского магазина белья, реализуя функциональность с использованием Vue 3, Pinia и Cloudinary. \nDeveloped and maintained full-stack solutions for a women's lingerie store, implementing features using Vue 3, Pinia, and Cloudinary."
+        },
+        {
+          "company": "Фриланс",
+          "role": "Full-Stack Разработчик",
+          "years": "2022 – 2024",
+          "description": "Создавал индивидуальные веб-решения, включая интеграцию 3D-графики, разработку адаптивных интерфейсов и поддержку масштабируемых проектов."
+        }
+      ]
+    },
+    "cvPage": {
+      "toggle": {
+        "designer": "Дизайнер",
+        "developer": "Разработчик"
+      },
+      "title": {
+        "designer": "Резюме - Дизайнер",
+        "developer": "Резюме - Разработчик"
+      }
+    },
+    "skillsLabels": {
+      "tools": "Инструменты:",
+      "designPrinciples": "Принципы дизайна:",
+      "languages": "Языки:",
+      "frameworks": "Фреймворки:",
+      "other": "Прочее:"
+    },
+    "designerPortfolioTitle": "Мои дизайнерские проекты",
+    "designerPortfolioMotionTitle": "Моушн и 3D-дизайн",
+    "designerPortfolioUxuiTitle": "Типографика и UX/UI-дизайн",
+    "developerPortfolioTitle": "Мои dev-проекты",
+    "developerPortfolioMainProjectsTitle": "Разработка",
+    "developerPortfolioAdditionalProjectsTitle": "Наброски",
+    "loading": "Загрузка..."
   }
 }

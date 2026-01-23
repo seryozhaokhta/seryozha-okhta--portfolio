@@ -1,10 +1,16 @@
 <template>
   <header class="app-header">
-    <div class="app-header__brand">
+    <router-link to="/" class="app-header__brand" aria-label="Home">
       <img src="@/assets/logo.png" alt="" class="app-header__logo" />
-      <span class="app-header__title">{{ t("header.title") }}</span>
-    </div>
+    </router-link>
     <div class="app-header__actions">
+      <router-link
+        to="/cv"
+        class="app-header__button app-header__button--link"
+        :aria-label="t('header.cvButton')"
+      >
+        {{ t("header.cvButton") }}
+      </router-link>
       <button
         class="app-header__button"
         type="button"

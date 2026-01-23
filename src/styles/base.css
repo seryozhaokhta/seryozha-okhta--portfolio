@@ -16,10 +16,19 @@ body {
   font-family: var(--font-family-base);
   color: var(--color-text);
   background: var(--color-bg);
-  overflow: hidden;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* Блокируем скролл только на главной странице с Three.js сценой */
+body:has(.home) {
+  overflow: hidden;
+}
+
+/* Разрешаем скролл на странице CV */
+body:has(.cv-page) {
+  overflow: auto;
 }
 
 img,

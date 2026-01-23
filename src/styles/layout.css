@@ -1,8 +1,18 @@
 .app {
   width: 100vw;
+  position: relative;
+}
+
+/* На главной странице фиксируем высоту */
+.app:has(.home) {
   height: 100vh;
   overflow: hidden;
-  position: relative;
+}
+
+/* На странице CV разрешаем скролл */
+.app:has(.cv-page) {
+  min-height: 100vh;
+  overflow: visible;
 }
 
 #app {
