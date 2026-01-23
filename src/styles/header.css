@@ -50,6 +50,14 @@
   object-fit: contain;
   display: block;
   pointer-events: none;
+  mix-blend-mode: difference;
+  filter: invert(1);
+}
+
+/* Для светлой темы используем нормальный режим */
+[data-theme="light"] .app-header__logo {
+  mix-blend-mode: normal;
+  filter: none;
 }
 
 .app-header__actions {

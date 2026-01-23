@@ -1,7 +1,7 @@
 <template>
   <header class="app-header">
     <router-link to="/" class="app-header__brand" aria-label="Home">
-      <img src="@/assets/logo.png" alt="" class="app-header__logo" />
+      <img src="@/assets/logo.svg" alt="" class="app-header__logo" />
     </router-link>
     <div class="app-header__actions">
       <router-link
