@@ -44,45 +44,7 @@
 }
 
 /* CV Section Styles */
-.cv-section {
-  margin-bottom: var(--space-4);
-}
-
-.cv-section h3 {
-  font-size: 20px;
-  margin-bottom: var(--space-2);
-  color: var(--color-text);
-  font-family: var(--font-family-base);
-}
-
-.cv-section h4 {
-  font-size: 18px;
-  margin-bottom: var(--space-1);
-  color: var(--color-text);
-  font-family: var(--font-family-base);
-}
-
-.cv-section p {
-  color: var(--color-text);
-  line-height: 1.6;
-  margin-bottom: var(--space-2);
-}
-
-.cv-section ul {
-  list-style: none;
-  padding-left: 0;
-  margin: var(--space-1) 0;
-}
-
-.cv-section li {
-  margin-bottom: var(--space-1);
-  color: var(--color-text);
-}
-
-.cv-section strong {
-  color: var(--color-text);
-  font-weight: 600;
-}
+/* Styles moved to cv-section.css */
 
 @media (max-width: 480px) {
   .cv-page__face-image {

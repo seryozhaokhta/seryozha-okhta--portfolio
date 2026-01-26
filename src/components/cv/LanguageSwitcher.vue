@@ -1,5 +1,3 @@
-<!-- src/components/LanguageSwitcher.vue -->
-
 <template>
   <div class="language-switcher">
     <button

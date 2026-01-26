@@ -1,5 +1,3 @@
-<!-- src/components/DownloadResumeButton.vue -->
-
 <template>
   <div class="download-resume-button">
     <button @click="downloadResume">
@@ -53,31 +51,3 @@ export default {
   },
 };
 </script>
-
-<style scoped>
-.download-resume-button {
-  margin-bottom: var(--space-3);
-}
-
-.download-resume-button button {
-  padding: var(--space-2) var(--space-3);
-  background-color: var(--color-primary);
-  color: #ffffff;
-  border: none;
-  border-radius: var(--radius-sm);
-  font-family: var(--font-family-base);
-  font-size: 14px;
-  cursor: pointer;
-  transition: background-color 0.2s ease, transform 0.2s ease;
-}
-
-.download-resume-button button:hover {
-  background-color: var(--color-primary-hover);
-  transform: translateY(-1px);
-}
-
-.download-resume-button button:focus-visible {
-  outline: 2px solid var(--color-primary);
-  outline-offset: 2px;
-}
-</style>

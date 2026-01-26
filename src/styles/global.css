@@ -6,4 +6,8 @@
 @import "./scene.css";
 @import "./preloader.css";
 @import "./cv.css";
+@import "./cv-section.css";
+@import "./portfolio-item.css";
+@import "./fullscreen-overlay.css";
+@import "./buttons.css";
 @import "./responsive.css";

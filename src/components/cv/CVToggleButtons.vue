@@ -1,5 +1,3 @@
-<!-- src/components/CVToggleButtons.vue -->
-
 <template>
   <div class="cv-toggle-wrapper">
     <div class="cv-toggle">
