@@ -15,35 +15,39 @@
     <div class="cv-section__skills">
       <h3>{{ $t("cv.developer.skills.title") }}</h3>
 
-      <!-- Языки -->
       <div class="cv-section__skills-category">
-        <strong>{{ $t("cv.skillsLabels.languages") }}</strong>
         <ul>
-          <li v-for="lang in developerData.skills.languages" :key="lang">
-            {{ lang }}
+          <!-- Языки -->
+          <li class="cv-section__skill-group">
+            <strong>{{ $t("cv.skillsLabels.languages") }}</strong>
+            <ul>
+              <li v-for="lang in developerData.skills.languages" :key="lang">
+                {{ lang }}
+              </li>
+            </ul>
           </li>
-        </ul>
-      </div>
 
-      <!-- Фреймворки -->
-      <div class="cv-section__skills-category">
-        <strong>{{ $t("cv.skillsLabels.frameworks") }}</strong>
-        <ul>
-          <li
-            v-for="framework in developerData.skills.frameworks"
-            :key="framework"
-          >
-            {{ framework }}
+          <!-- Фреймворки -->
+          <li class="cv-section__skill-group">
+            <strong>{{ $t("cv.skillsLabels.frameworks") }}</strong>
+            <ul>
+              <li
+                v-for="framework in developerData.skills.frameworks"
+                :key="framework"
+              >
+                {{ framework }}
+              </li>
+            </ul>
           </li>
-        </ul>
-      </div>
 
-      <!-- Прочее -->
-      <div class="cv-section__skills-category">
-        <strong>{{ $t("cv.skillsLabels.other") }}</strong>
-        <ul>
-          <li v-for="item in developerData.skills.other" :key="item">
-            {{ item }}
+          <!-- Прочее -->
+          <li class="cv-section__skill-group">
+            <strong>{{ $t("cv.skillsLabels.other") }}</strong>
+            <ul>
+              <li v-for="item in developerData.skills.other" :key="item">
+                {{ item }}
+              </li>
+            </ul>
           </li>
         </ul>
       </div>

@@ -77,13 +77,13 @@
     <!-- Медиа: image/gif/video -->
     <img
       v-else-if="item.type === 'image'"
-      v-lazy="item.src"
+      :src="item.src"
       :alt="item.alt"
       class="portfolio-item__media"
     />
     <img
       v-else-if="item.type === 'gif'"
-      v-lazy="isHovered ? item.src : item.placeholderSrc"
+      :src="isHovered ? item.src : item.placeholderSrc"
       :alt="item.alt"
       class="portfolio-item__media"
     />

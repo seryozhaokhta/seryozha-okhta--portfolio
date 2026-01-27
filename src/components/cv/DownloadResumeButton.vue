@@ -1,8 +1,18 @@
 <template>
   <div class="download-resume-button">
-    <button @click="downloadResume">
-      {{ buttonTitle }}
+    <button @click="downloadResume" :disabled="isGenerating">
+      {{ isGenerating ? $t('cv.generatingPdf') : buttonTitle }}
     </button>
+
+    <!-- Оверлей загрузки -->
+    <Teleport to="body">
+      <div v-if="isGenerating" class="pdf-generation-overlay">
+        <div class="pdf-generation-content">
+          <div class="pdf-generation-spinner"></div>
+          <div class="pdf-generation-text">{{ $t('cv.generatingPdf') }}</div>
+        </div>
+      </div>
+    </Teleport>
   </div>
 </template>
 
@@ -16,38 +26,73 @@ export default {
       required: true,
     },
   },
+  data() {
+    return {
+      isGenerating: false,
+    };
+  },
   methods: {
-    downloadResume() {
-      // Пробуем захватить элемент с резюме
-      const resumePage = document.getElementById("cv-page"); // Убедись, что у тебя есть элемент с id="cv-page"
-
-      // Логируем, чтобы проверить, что элемент найден
+    async downloadResume() {
+      // 1. Находим элемент
+      const resumePage = document.getElementById("cv-page");
       if (!resumePage) {
-        console.error(
-          "Резюме не найдено! Убедитесь, что элемент с id='cv-page' существует."
-        );
+        console.error("CV element not found");
         return;
-      } else {
-        console.log("Элемент найден: ", resumePage); // Логируем, что элемент найден
       }
 
-      // Опции для pdf
+      this.isGenerating = true;
+
+      // 2. Добавляем класс для применения "печатных" стилей
+      document.body.classList.add("generating-pdf");
+
+      // Даем браузеру время перерисовать стили
+      await new Promise((resolve) => setTimeout(resolve, 300));
+
+      // 3. Настройки html2pdf
       const opt = {
-        margin: 10,
+        margin: [0, 0, 0, 0],
         filename: "resume.pdf",
         image: { type: "jpeg", quality: 0.98 },
-        html2canvas: { scale: 4, logging: true },
-        jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
+        html2canvas: {
+          scale: 2,
+          useCORS: true,
+          logging: false,
+          scrollY: 0,
+        },
+        jsPDF: {
+          unit: "mm",
+          format: "a4",
+          orientation: "portrait",
+        },
       };
 
-      // Генерация PDF
+      // 4. Генерация
       html2pdf()
-        .from(resumePage) // Указываем элемент
+        .from(resumePage)
         .set(opt)
-        .save() // Сохраняем PDF
-        .then(() => console.log("PDF успешно сохранен!")) // Подтверждаем успешное сохранение
-        .catch((err) => console.error("Ошибка при сохранении PDF: ", err)); // Логируем ошибки
+        .save()
+        .then(() => {
+          console.log("PDF Saved");
+        })
+        .catch((err) => {
+          console.error("PDF Generation Error:", err);
+        })
+        .finally(() => {
+          // 5. Убираем класс и возвращаем состояние
+          document.body.classList.remove("generating-pdf");
+          this.isGenerating = false;
+        });
     },
   },
 };
 </script>
+
+<style scoped>
+/* Локальные стили не нужны для оверлея, так как он в Teleport to body.
+   Но мы можем добавить стили для оверлея глобально или в print.css. 
+   Так как это компонент, лучше добавить стили здесь, но они должны быть глобальными
+   или через :global(), либо просто в print.css, который уже глобальный.
+   
+   Добавим их в print.css для чистоты.
+*/
+</style>

@@ -1,5 +1,6 @@
 {
   "cv": {
+    "generatingPdf": "Generating PDF...",
     "designer": {
       "downloadResumeButtonTitle": "Save resume (PDF)",
       "description": "As a designer, I specialize in creating intuitive interfaces and engaging user experiences.",

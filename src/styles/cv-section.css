@@ -1,109 +1,225 @@
 .cv-section {
-  margin-bottom: 40px;
+  margin-bottom: 60px;
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 /* Заголовок, описание */
 .cv-section__title {
-  font-size: 24px;
-  margin-bottom: 10px;
+  font-size: 32px;
+  margin-bottom: 16px;
+  font-weight: 300;
+  letter-spacing: -0.02em;
   color: var(--color-text);
 }
 
 .cv-section__description {
-  margin-bottom: 20px;
+  margin-bottom: 40px;
   color: var(--color-text);
+  font-size: 1.1rem;
+  line-height: 1.6;
+  opacity: 0.9;
+  max-width: 65ch;
 }
 
-/* Навыки */
+/* Заголовки секций (Навыки, Опыт) */
+.cv-section h3 {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text);
+  opacity: 0.5;
+  margin-top: 60px;
+  margin-bottom: 24px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cv-section h3::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background-color: var(--color-border);
+}
+
+/* Навыки - Chips Layout */
 .cv-section__skills {
   margin-top: 20px;
 }
 
 .cv-section__skills-category {
-  margin-bottom: 15px;
-}
-
-/* Опыт */
-.cv-section__experience {
-  margin-top: 20px;
-}
-
-.cv-section__job {
-  margin-bottom: 15px;
-}
-
-.cv-section__job-years {
-  font-size: 0.9em;
-  color: var(--color-text);
-  opacity: 0.7;
-}
-
-.cv-section__job-description {
-  margin: 5px 0 0 0;
-  color: var(--color-text);
-}
-
-/* Портфолио */
-.cv-section__portfolio {
-  margin-top: 40px;
-}
-
-.cv-section__portfolio-title {
-  font-size: 20px;
-  margin-bottom: 16px;
-  color: var(--color-text);
-}
-
-/* Подкатегории внутри портфолио */
-.cv-section__portfolio-category {
   margin-bottom: 30px;
 }
 
-.cv-section__portfolio-category h4 {
-  font-size: 18px;
-  margin-bottom: 10px;
+.cv-section__skills-category strong {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 0.95rem;
+  font-weight: 500;
   color: var(--color-text);
 }
 
-.cv-section__grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 1rem;
-}
-
-/* General typography within section */
-.cv-section h3 {
-  font-size: 20px;
-  margin-bottom: var(--space-2);
-  color: var(--color-text);
-  font-family: var(--font-family-base);
-}
-
-.cv-section h4 {
-  font-size: 18px;
-  margin-bottom: var(--space-1);
-  color: var(--color-text);
-  font-family: var(--font-family-base);
-}
-
-.cv-section p {
-  color: var(--color-text);
-  line-height: 1.6;
-  margin-bottom: var(--space-2);
+/* Вложенные списки для категорий инструментов */
+.cv-section__skills-category > ul > li > ul {
+  margin-top: 8px;
+  margin-bottom: 16px;
 }
 
 .cv-section ul {
   list-style: none;
   padding-left: 0;
-  margin: var(--space-1) 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .cv-section li {
-  margin-bottom: var(--space-1);
+  margin-bottom: 0;
+  font-size: 0.9rem;
   color: var(--color-text);
 }
 
-.cv-section strong {
+/* Стили для чипсов (тегов) */
+.cv-section__skills-category ul li {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  padding: 6px 14px;
+  border-radius: 100px;
+  transition: all 0.2s ease;
+  line-height: 1.4;
+}
+
+/* Сброс стилей для группирующих элементов (внешние li в Инструментах) */
+.cv-section__skill-group {
+  background-color: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  width: 100%; /* Занимает всю ширину, чтобы категории шли друг под другом */
+  margin-bottom: 16px !important;
+  display: block;
+}
+
+.cv-section__skill-group:hover {
+  background-color: transparent !important;
+  border-color: transparent !important;
+  transform: none !important;
+}
+
+.cv-section__skill-group > strong {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  opacity: 0.8;
+}
+
+.cv-section__skills-category ul li:hover:not(.cv-section__skill-group) {
+  border-color: var(--color-text);
+  transform: translateY(-1px);
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+/* Опыт - Grid/Timeline Layout */
+.cv-section__experience {
+  margin-top: 20px;
+}
+
+.cv-section__job {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px 0;
+  padding-bottom: 32px;
+  margin-bottom: 32px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.cv-section__job:last-child {
+  border-bottom: none;
+}
+
+.cv-section__job h4 {
+  font-size: 1.2rem;
+  font-weight: 500;
   color: var(--color-text);
-  font-weight: 600;
+  margin: 0;
+  grid-column: 1;
+}
+
+.cv-section__job-years {
+  font-family: var(--font-family-mono);
+  font-size: 0.85rem;
+  color: var(--color-text);
+  opacity: 0.6;
+  text-align: right;
+  grid-column: 2;
+  align-self: center;
+}
+
+.cv-section__job-description {
+  grid-column: 1 / -1;
+  margin-top: 12px;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--color-text);
+  opacity: 0.8;
+  max-width: 70ch;
+}
+
+/* Портфолио */
+.cv-section__portfolio {
+  margin-top: 60px;
+}
+
+.cv-section__portfolio-title {
+  font-size: 24px;
+  margin-bottom: 32px;
+  font-weight: 300;
+  color: var(--color-text);
+}
+
+/* Подкатегории внутри портфолио */
+.cv-section__portfolio-category {
+  margin-bottom: 48px;
+}
+
+.cv-section__portfolio-category h4 {
+  font-size: 1.1rem;
+  margin-bottom: 20px;
+  color: var(--color-text);
+  font-weight: 500;
+  opacity: 0.9;
+}
+
+.cv-section__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+/* Адаптив для мобильных */
+@media screen and (max-width: 600px) {
+  .cv-section__job {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  
+  .cv-section__job-years {
+    grid-column: 1;
+    text-align: left;
+    margin-bottom: 8px;
+    opacity: 0.5;
+  }
+
+  .cv-section__grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .cv-section__title {
+    font-size: 28px;
+  }
 }

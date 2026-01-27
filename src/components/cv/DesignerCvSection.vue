@@ -15,35 +15,34 @@
     <div class="cv-section__skills">
       <h3>{{ $t("cv.designer.skills.title") }}</h3>
 
-      <!-- Инструменты -->
+      <!-- Инструменты и Принципы дизайна в одном списке -->
       <div class="cv-section__skills-category">
-        <strong>{{ $t("cv.skillsLabels.tools") }}</strong>
         <ul>
+          <!-- Инструменты -->
           <li
             v-for="(toolsCategory, category) in designerData.skills.tools"
             :key="category"
+            class="cv-section__skill-group"
           >
-            <strong
-              >{{ $t(`cv.designer.skills.tools.${category}.title`) }}:</strong
-            >
+            <strong>{{ $t(`cv.designer.skills.tools.${category}.title`) }}</strong>
             <ul>
               <li v-for="tool in toolsCategory.tools" :key="tool">
                 {{ tool }}
               </li>
             </ul>
           </li>
-        </ul>
-      </div>
-
-      <!-- Принципы дизайна -->
-      <div class="cv-section__skills-category">
-        <strong>{{ $t("cv.skillsLabels.designPrinciples") }}</strong>
-        <ul>
-          <li
-            v-for="principle in designerData.skills.designPrinciples"
-            :key="principle"
-          >
-            {{ principle }}
+          
+          <!-- Принципы дизайна -->
+          <li class="cv-section__skill-group">
+            <strong>{{ $t("cv.skillsLabels.designPrinciples") }}</strong>
+            <ul>
+              <li
+                v-for="principle in designerData.skills.designPrinciples"
+                :key="principle"
+              >
+                {{ principle }}
+              </li>
+            </ul>
           </li>
         </ul>
       </div>

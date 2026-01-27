@@ -4,7 +4,7 @@
       <CVToggleButtons v-model:activeCV="activeCV" />
     </div>
 
-    <img class="cv-page__face-image" v-lazy="myFaceSrc" alt="Photo" />
+    <img class="cv-page__face-image" :src="myFaceSrc" alt="Photo" />
 
     <div class="cv-page__content">
       <Suspense>
